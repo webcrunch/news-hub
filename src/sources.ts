@@ -16,6 +16,7 @@ export const SOURCES: Source[] = [
   { key: "piotr", label: "Piotr's TechBlog", match: /piotr/i, hue: "var(--src-6)" },
   { key: "csharp", label: "C# Digest", match: /c#|csharp/i, hue: "var(--src-other)" },
   { key: "bytebytego", label: "ByteByteGo", match: /bytebytego/i, hue: "var(--src-7)" },
+  { key: "refactoring", label: "Refactoring", match: /refactoring[^@]*@substack\.com/i, hue: "var(--src-8)" },
 ];
 
 const OTHER: Source = { key: "other", label: "Övrigt", match: /$^/, hue: "var(--src-other)" };

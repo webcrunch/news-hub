@@ -20,6 +20,7 @@
   --src-5: #dc4a4a;
   --src-6: #d14b9a;
   --src-7: #0f8ea3;
+  --src-8: #7a8b1f;
   --src-other: #8a877f;
 
   --radius: 14px;
@@ -49,6 +50,7 @@
     --src-5: #f08585;
     --src-6: #ee8cc4;
     --src-7: #5ccbe0;
+    --src-8: #b8cc5c;
     --src-other: #9a978f;
     color-scheme: dark;
   }
@@ -73,6 +75,7 @@
   --src-5: #f08585;
   --src-6: #ee8cc4;
   --src-7: #5ccbe0;
+  --src-8: #b8cc5c;
   --src-other: #9a978f;
   color-scheme: dark;
 }
