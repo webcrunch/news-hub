@@ -1,6 +1,16 @@
 services:
   news-hub-prod:
     image: passwordnotsafe/news-hub:latest
+    # Healthy when nginx serves the page.
+    # Checked every 2 s while starting: Traefik routes nothing to a container until its first
+    # check passes.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
     container_name: news-hub-production
     restart: always
     environment:
