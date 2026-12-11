@@ -25,8 +25,12 @@ services:
 
       # --- Klipper bort /news innan Nginx tar emot anropet ---
       - "traefik.http.middlewares.newshub-strip.stripprefix.prefixes=/news"
-      - "traefik.http.routers.newshub.middlewares=newshub-strip@docker"
+      - "traefik.http.routers.newshub.middlewares=newshub-strip@docker,newshub-csp@docker"
       # --------------------------------------------------------
+
+      # Content-Security-Policy: everything from this site only, no inline script (the theme script
+      # is public/theme.js), nothing may frame the page. Checked in Chrome: no violations.
+      - "traefik.http.middlewares.newshub-csp.headers.contentSecurityPolicy=default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
       - "traefik.http.services.newshub.loadbalancer.server.port=80"
 

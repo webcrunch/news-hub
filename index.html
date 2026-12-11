@@ -30,13 +30,8 @@
   <meta name="twitter:title" content="NewsHub: utvecklarnyhetsbrev, sammanfattade" />
   <meta name="twitter:description" content="Kort och lång version av varje utskick från TLDR, daily.dev, ByteByteGo och fler, skrivna av en lokal AI-modell." />
   <meta name="twitter:image" content="https://jarllindquist.com/news/og-newshub.png" />
-  <script>
-    // Set the saved theme before first paint, so the page does not flash light then dark
-    try {
-      var t = localStorage.getItem("newshub-theme");
-      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
+  <!-- Before first paint (blocking on purpose); a file, not inline, for the CSP -->
+  <script src="/theme.js"></script>
 </head>
 
 <body>
